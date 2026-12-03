@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside School–Industry Partnerships</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: graphics-desk explainer of a research paper, calm and exact
+   IDEA: the paper's own "black box" opened up: three cases go in, four design features come out
+   PICTURE: an opened box diagram in HTML, case streams on the left, features on the right
+   COLOUR and TYPE: pale pink ground, ink, teal for terms, claret for barriers; Libre Franklin 800 + 400
+   LAYOUT: finding as headline, the box, then cases, features, barriers, limits; definitions open inline */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f3e9e4);--soft:light-dark(#5b514d,#bfb1aa);--teal:light-dark(#0d7680,#4fc1c9);--cl:light-dark(#990f3d,#ff7aa3);--card:light-dark(#fff5f1,#271d19);--line:light-dark(#e9bfb3,#4a3a33);--d1:light-dark(#f2fbfb,#132629);--d2:light-dark(#e2f3f4,#173236);--d3:light-dark(#d2ebed,#1b3d42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.prose{max-width:68ch}
+h1{font-weight:800;font-size:clamp(30px,4.6vw,48px);line-height:1.05;text-wrap:balance;margin:0 0 14px}
+h2{font-weight:800;font-size:clamp(23px,2.8vw,30px);line-height:1.15;text-wrap:balance;margin:0 0 12px}
+h3{font-size:17px;margin:0 0 4px}
+.meta{color:var(--soft);font-size:14px;margin:0 0 18px}
+.hint{font-size:14px;color:var(--soft);border-left:3px solid var(--teal);padding-left:10px}
+.term{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:3px;border-radius:3px}
+.term:hover{color:var(--teal)}
+.term[aria-expanded=true]{color:var(--teal);background:color-mix(in srgb,var(--teal) 12%,transparent)}
+.term:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.def{display:block;margin:10px 0 10px 0;padding:10px 14px;border-left:3px solid var(--teal);background:var(--d1);border-radius:0 8px 8px 0;font-size:15px;line-height:1.55;animation:in .18s ease-out}
+.def .def{margin-left:18px;background:var(--d2);border-left-style:dashed}
+.def .def .def{background:var(--d3);border-left-style:dotted}
+.def b.dt{display:block;font-size:13px;color:var(--teal);margin-bottom:2px}
+@keyframes in{from{opacity:0;transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.def{animation:none}}
+/* the box */
+.box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center;margin-top:26px}
+.col{display:grid;gap:10px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+.chip small{display:block;color:var(--soft);font-size:13px}
+.core{background:var(--ink);color:var(--bg);border-radius:14px;padding:22px 20px;position:relative;text-align:center}
+.core::before{content:"";position:absolute;left:12px;right:12px;top:-14px;height:14px;background:var(--ink);opacity:.75;border-radius:10px 10px 0 0;transform:perspective(200px) rotateX(35deg);transform-origin:bottom}
+.core strong{display:block;font-size:20px;font-weight:800;margin-bottom:6px}
+.core p{margin:0;font-size:14px;opacity:.85}
+.arrow{color:var(--teal);font-weight:800}
+.feat{border-left:4px solid var(--teal)}
+@media(max-width:760px){.box{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--soft);font-weight:600}
+.alt{background:var(--card)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
+.alt .card{background:var(--card)}
+.bar{color:var(--cl);font-weight:600}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band">
+<div class="wrap">
+<p class="meta">Perry, A. M. (2025). Unlocking the black box of school–industry partnerships: A comparative case study. <i>International Journal of Training and Development</i>.</p>
+<h1>Three very different schools made industry partnerships last by building the same four things</h1>
+<div class="prose">
+<p>Schools are expanding <button class="term" data-d="wbl">work-based learning</button> because policy now stresses <button class="term" data-d="career">career readiness</button>, yet <button class="term" data-d="sip">school–industry partnerships</button> are notoriously hard to start and harder to keep. Perry argues that we know a lot about what such partnerships do for students and about what gets in their way, but very little about how working ones are actually put together. That missing middle is the <button class="term" data-d="blackbox">black box</button> the study sets out to open.</p>
+<p class="hint">Underlined terms open a short definition right here in the text. Terms inside a definition open further, indented ones. Click a term again to close it.</p>
+</div>
+
+<div class="box" aria-label="Diagram: three cases go into the black box, four common design features come out">
+  <div class="col">
+    <div class="chip"><b>Urban</b> · Mid-America STEM<small>Career academy, one large corporate partner</small></div>
+    <div class="chip"><b>Rural</b> · Northeast Rural Academy<small>~60 students, two externship days a week</small></div>
+    <div class="chip"><b>Suburban</b> · Innovative STEM Academy<small>School-within-a-school, remote mentors</small></div>
+  </div>
+  <div class="core"><strong>The black box, opened</strong><p>Interviews and public records mapped into a system diagram for each case, then compared</p></div>
+  <div class="col">
+    <div class="chip feat"><b>1</b> Explicit trust-building</div>
+    <div class="chip feat"><b>2</b> Signals of institutional credibility</div>
+    <div class="chip feat"><b>3</b> (Striving for) robust systems</div>
+    <div class="chip feat"><b>4</b> Aligning instruction with industry practice</div>
+  </div>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap prose">
+<h2>How the study looked inside</h2>
+<p>Perry ran an exploratory <button class="term" data-d="ccs">comparative case study</button>, choosing three sites that differed as much as possible in geography, that community members credited with better student outcomes, and that had lasted at least five years. Because the sites were picked for already working, they serve as <button class="term" data-d="exist">existence proofs</button> rather than a representative sample.</p>
+<p>The lens is <button class="term" data-d="cs">complex systems</button> thinking. For each case Perry drew a <button class="term" data-d="sd">system diagram</button> of every actor and connection, built from <button class="term" data-d="ssi">semistructured interviews</button> (five to twelve per site) found through <button class="term" data-d="snow">snowball sampling</button>. Interviewing stopped at <button class="term" data-d="sat">data saturation</button>, news reports and school websites provided <button class="term" data-d="tri">triangulation</button>, and each diagram went back to a key participant for <button class="term" data-d="mc">member checking</button>. Finally, <button class="term" data-d="ivc">in vivo coding</button> surfaced what participants credited for their success, and those codes were grouped into the four themes.</p>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>The three cases</h2>
+<table class="stack">
+<thead><tr><th>Case</th><th>Setting</th><th>How students meet industry</th><th>Reported result</th></tr></thead>
+<tbody>
+<tr><td><b>Mid-America STEM</b> (urban)</td><td>Open-enrolment <button class="term" data-d="academy">career academy</button>, under 500 students, over 90% eligible for <button class="term" data-d="frl">free or reduced-price lunch</button>; a multinational STEM firm is headquartered in town.</td><td>A curriculum designed backwards from a year-long, mentor-guided problem-solving capstone, plus <button class="term" data-d="ff">Flexible Fridays</button> and public project showcases.</td><td>Career-readiness diploma designations at well above district rates.</td></tr>
+<tr><td><b>Northeast Rural Academy</b> (rural)</td><td>A public school of choice of about 60 students; many live on tribal land and about 60% receive special education services.</td><td>Full-day externships every Tuesday and Thursday from ninth grade, with free transport; a school-run maple sugar house when off-site placements don't fit.</td><td>District graduation rate rose from 70% to 95%, which the community attributes to the school.</td></tr>
+<tr><td><b>Innovative STEM Academy</b> (suburban)</td><td>A <button class="term" data-d="swas">school-within-a-school</button> of 120 students near many tech firms, created with a state grant.</td><td>College-level computing and CTE courses, then a <button class="term" data-d="flip">flipped internship</button> with a remote industry mentor.</td><td>Transferable college credit, with <button class="term" data-d="eb">emerging bilingual</button> students earning it at higher rates than peers.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+<h2>The four common design features</h2>
+<div class="grid2">
+<div class="card"><h3>1. Explicit trust-building</h3><p>Every site named <button class="term" data-d="rt">relational trust</button> as the thing that matters most, and each deliberately engineered small, low-stakes encounters to grow it. Showcases let wary teachers and surprised engineers see what students could do; a rural principal won over a reluctant shop owner by bringing a student in to shop and chat; the suburban liaison gave mentors a networking community of their own. Each of these worked as a <button class="term" data-d="fl">positive feedback loop</button>, with small wins growing into bigger commitments.</p></div>
+<div class="card"><h3>2. Signals of institutional credibility</h3><p>Senior leaders rarely did the daily work, but they spoke up at key moments to legitimise it. The urban firm backed an internal <button class="term" data-d="council">STEM Council</button> from the C-suite; the rural superintendent shielded a once-controversial school and the state relaxed <button class="term" data-d="seat">seat-time rules</button>; the suburban mentors' employers counted the work toward <button class="term" data-d="csr">corporate social responsibility</button> and featured it on company blogs.</p></div>
+<div class="card"><h3>3. (Striving for) robust systems</h3><p>A <button class="term" data-d="robust">robust system</button> keeps working when people leave. The urban and rural cases spread the load, one through a district-level council and the other through cross-trained staff who all back each other up. The suburban case hangs almost entirely on one part-time teacher-liaison, so it is the "striving" example, and participants sketched an idealised version with a full-time liaison.</p></div>
+<div class="card"><h3>4. Aligning instruction with industry practice</h3><p>Schools bent their own timetables and methods toward how industry works. Flexible Fridays and two-day externships give mentors long uninterrupted blocks, shared training in <button class="term" data-d="ucd">user-centred design</button> gave teachers, students and engineers a common language, and the flipped model slotted mentoring into the gaps of a rigid school day.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>Why the four features matter: they answer known barriers</h2>
+<p class="prose">The discussion maps the features onto the four <button class="term" data-d="rios">barrier types from Rios et al. (2014)</button>, showing how each site worked around problems the literature treats as stubborn.</p>
+<table class="stack">
+<thead><tr><th>Barrier</th><th>What it usually looks like</th><th>How the cases got past it</th></tr></thead>
+<tbody>
+<tr><td class="bar">Structural</td><td>Too few resources, usually framed as money.</td><td>Participants barely mentioned funding and named trust as the key resource instead, though the suburban case shows that funding for a coordinator still matters.</td></tr>
+<tr><td class="bar">Cultural and motivational</td><td>Firms and schools want different things and work differently.</td><td>The partners admitted their goals differ but traded on them: schools supplied good stories for CSR, while firms rallied behind student goals such as graduation.</td></tr>
+<tr><td class="bar">Procedural</td><td>Bell schedules and regulations clash with project-driven work.</td><td>Re-engineered time and shared methods made a change to what Tyack and Tobin call the <button class="term" data-d="grammar">grammar of schooling</button>.</td></tr>
+</tbody>
+</table>
+<div class="prose">
+<p>One surprise stands out: the suburban school had the <em>most</em> potential employer partners nearby yet struggled most to build a robust system. Perry reads this as a <button class="term" data-d="rt">relational trust</button> gap, since the liaison expects protected time that the principal does not feel obliged to give.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap prose">
+<h2>Limits and what comes next</h2>
+<p>These are snapshots of mature partnerships, so the founding moves are largely invisible. That may explain why <button class="term" data-d="io">intermediary organisations</button>, often called essential in the literature, sat at the edges of all three diagrams: they may matter most at launch. As case studies, the findings are not generalisable, and Perry offers the four features as <button class="term" data-d="heur">design heuristics</button>, a North Star for local leaders rather than blueprints to copy. The suggested next step is longitudinal and quantitative modelling that tracks relational trust over time, ideally starting with partnerships that are still forming.</p>
+</div>
+</section>
+
+<script>
+{
+const T=(k,w)=>`<button class="term" data-d="${k}">${w}</button>`;
+const D={
+wbl:["Work-based learning (WBL)",`Learning that happens through real work with employers, ranging from short job-shadows and mentor visits to intensive ${T('intern','internships')}. Perry notes that the intensive version reaches few US students, so lighter-touch formats matter too.`],
+intern:["Internship vs. externship","Both place a student in a workplace. In this paper, an externship means students leave school on a schedule to work at a business; an internship can also be hosted at school when an off-site placement doesn't fit."],
+career:["Career readiness","Having the skills, knowledge and habits needed to enter work or further training after high school. Some states record it as an official endorsement on the diploma."],
+sip:["School–industry partnership",`A lasting working relationship between a school and one or more employers built to improve student learning. Perry distinguishes this from one-off help such as donations; the goal is a ${T('mutual','mutually beneficial')} partnership woven into both institutions.`],
+mutual:["Mutually beneficial partnership","Both sides contribute their distinct strengths and both get something they value. One cited study found fewer than a quarter of reported partnerships reached this level; most were one-sided."],
+blackbox:["Black box","Something whose inputs and outputs are visible but whose inner workings are not. Here, we can see partnerships (input) and student gains (output) but not the arrangement of people, roles and resources that makes them work."],
+ccs:["Comparative case study",`An in-depth look at a few real settings, compared to find what they share. Perry uses Yin's approach and picks deliberately different "${T('telling','telling cases')}" to see which features hold regardless of local resources.`],
+telling:["Telling case","A case chosen because it makes a hidden process unusually visible, not because it is typical."],
+exist:["Existence proof",`A working example showing something is possible. Perry also calls the sites ${T('posdev','positive deviants')}.`],
+posdev:["Positive deviant","A case that succeeds where most similar ones struggle, studied to learn what it does differently."],
+cs:["Complex system",`A system of many interconnected parts, nested inside larger systems, with ${T('fl','feedback loops')} that make its behaviour hard to predict from inputs alone. Education is often described this way, so Perry avoids reducing it to simple input–output tests.`],
+fl:["Feedback loop","A cycle where a change feeds back to affect itself. In a positive (reinforcing) loop, success breeds more success, as when a good first mentoring session leads to more volunteering."],
+sd:["System diagram",`A map of a system's elements (people, organisations, policies) and the connections between them, in the style of Meadows. Perry put students at the centre of each one and later inspected the diagrams for ${T('central','overly central')} actors.`],
+central:["Overly central element",`A person or part that so many connections run through that losing it would collapse the system, which is the opposite of a ${T('robust','robust system')}.`],
+ssi:["Semistructured interview","An interview that follows a prepared guide of questions but lets the interviewer follow up on whatever comes up."],
+snow:["Snowball sampling","Each participant suggests further people to interview, so the sample grows through the network itself. It suits mapping who is connected to whom."],
+sat:["Data saturation","The point at which new interviews stop adding new information; here, when a final interview revealed no new elements or connections."],
+tri:["Triangulation","Checking findings against more than one kind of evidence (interviews, news, websites, statistics) to strengthen confidence in them."],
+mc:["Member checking","Showing participants the researcher's interpretation (here, the system diagram) so they can correct it, which improves credibility."],
+ivc:["In vivo coding","Labelling interview passages using participants' own words, such as \"switchboard\" or \"organic growth\", so the themes stay close to how insiders see things."],
+academy:["Career academy","A high school, or a programme within one, organised around a career theme such as STEM and blending academic study with industry connections."],
+frl:["Free or reduced-price lunch (FRL)","Eligibility for subsidised school meals, which is the usual US proxy for how many students come from low-income families."],
+ff:["Flexible Fridays","Mid-America's schedule packs required coursework into Monday through Thursday, leaving Fridays open for off-site work and long sessions with industry visitors."],
+swas:["School-within-a-school","A smaller programme with its own identity and cohort that runs inside a larger, ordinary high school."],
+flip:["Flipped internship",`Borrowed from the ${T('flipcl','flipped classroom')}: students stay at school and work on industry projects on their own, then meet mentors over video calls at lunch. It works around firms that can't host minors and mentors who can't travel.`],
+flipcl:["Flipped classroom","A teaching model where independent work happens first and the shared, expert-led time is used for discussion and problem-solving."],
+eb:["Emerging bilingual","A student who is still developing proficiency in English alongside a home language; a more asset-focused term than \"English learner\"."],
+rt:["Relational trust",`From Bryk and Schneider: trust that exists when what each party expects of the other matches what the other feels obliged to give. It is the study's central variable, the "stock" Perry suggests flows through a partnership. It ties into ${T('ci','collective impact')}.`],
+ci:["Collective impact","An approach to complex social problems in which organisations from different sectors commit to one shared goal and coordinate their efforts instead of acting alone."],
+council:["STEM Council",`An internal committee at the urban case's partner firm that vets school requests, matches them to willing employees and allocates funding. Its founder described herself as a switchboard. It became the company's model for all ${T('csr','CSR')} work.`],
+seat:["Seat-time (seat-hours) rules","State requirements tying course credit to hours spent in a classroom. A relaxed policy let Northeast Rural award credit for learning done in externships."],
+csr:["Corporate social responsibility (CSR)","A company's efforts to contribute to society beyond profit, such as paid volunteer hours. It also serves public relations, which is why good stories from schools help keep firms engaged."],
+robust:["Robust system",`One that keeps functioning when parts change, especially when staff leave. In education this guards against the ${T('loose','loosely coupled')} pattern in which a partnership rests on one heroic teacher.`],
+loose:["Loosely coupled system","Weick's description of schools as units that are only weakly connected. Teachers gain the autonomy to innovate, but good practices rarely spread and collapse when the innovator leaves."],
+ucd:["User-centred design","A problem-solving method that starts from the needs of the people who will use a solution and then iterates through prototypes and feedback."],
+rios:["Rios et al. (2014) barrier types","A study of European educators and industry staff that sorted obstacles into four kinds: structural (resources), motivational (mismatched goals), procedural (rules and logistics) and cultural (different ways of working). Perry merges the middle two in his discussion."],
+grammar:["Grammar of schooling","Tyack and Tobin's term for the durable, taken-for-granted structures of school, such as age-graded classes, separate subjects and hourly bells, that resist reform."],
+io:["Intermediary organisation (IO)","A third-party group, such as a nonprofit or regional workforce board, that convenes partners, brokers knowledge and stabilises programmes. Many authors recommend IOs, but Perry found them peripheral in these mature cases."],
+heur:["Design heuristic","A rule of thumb that guides the design of a local solution without prescribing its exact form."]
+};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.term');if(!b)return;
+  const k=b.dataset.d,d=D[k];if(!d)return;
+  const host=b.closest('.defbody,p,td,li,.card')||b.parentElement;
+  if(!b.dataset.uid)b.dataset.uid=Math.random().toString(36).slice(2);
+  const ex=[...host.children].find(c=>c.classList.contains('def')&&c.dataset.src===b.dataset.uid);
+  if(ex){ex.remove();b.setAttribute('aria-expanded','false');return}
+  const s=document.createElement('span');
+  s.className='def';s.dataset.k=k;s.dataset.src=b.dataset.uid;s.setAttribute('role','note');
+  s.innerHTML=`<b class="dt">${d[0]}</b><span class="defbody">${d[1]}</span>`;
+  host.appendChild(s);b.setAttribute('aria-expanded','true');
+});
+for(const b of document.querySelectorAll('.term'))b.setAttribute('aria-expanded','false');
+new MutationObserver(m=>{for(const r of m)for(const n of r.addedNodes)if(n.querySelectorAll)for(const b of n.querySelectorAll('.term'))b.setAttribute('aria-expanded','false')}).observe(document.body,{childList:true,subtree:true});
+}
+</script>
+</body>
+</html>
